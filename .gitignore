@@ -1,0 +1,15 @@
+# MNIST data: download instructions in data/README.md
+data/*
+!data/README.md
+
+# Java / IntelliJ
+*.class
+out/
+target/
+.idea/
+.junie/
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
