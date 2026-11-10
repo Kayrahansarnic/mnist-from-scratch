@@ -18,7 +18,7 @@ public class Matrix {
         return data[i][j];
     }
 
-    public void set(int i, int j, double value) {
+    public void set(int i, int j, double[][] value) {
         data[i][j] = value;
 
     }
@@ -49,4 +49,9 @@ public class Matrix {
         return sb.toString();
     }
 
+    public Matrix transpose() {
+    }
+
+    public boolean add(Matrix b) {
+    }
 }
