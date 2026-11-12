@@ -49,8 +49,7 @@ public class Matrix {
     }
 
     public Matrix add(Matrix other){
-        if(cols() != other.cols() || rows() != other.rows())
-            throw new IllegalArgumentException("boyutlar uyusmuyor");
+        checkSameSize(other);
 
         Matrix result = new Matrix(rows(), cols());
 
@@ -90,8 +89,7 @@ public class Matrix {
     }
 
     public Matrix subtract(Matrix other){
-        if(cols() != other.cols() || rows() != other.rows())
-            throw new IllegalArgumentException("boyutlar uyusmuyor");
+        checkSameSize(other);
 
         Matrix result = new Matrix(rows(), cols());
 
@@ -118,8 +116,7 @@ public class Matrix {
     }
 
     public Matrix hadamard(Matrix other){
-        if(cols() != other.cols() || rows() != other.rows())
-            throw new IllegalArgumentException("boyutlar uyusmuyor");
+        checkSameSize(other);
 
         Matrix result = new Matrix(rows(), cols());
 
@@ -145,5 +142,11 @@ public class Matrix {
             for (int j = 0; j < cols; j++)
                 m.set(i, j, rng.nextGaussian() * std);
         return m;
+    }
+    private void checkSameSize(Matrix other) {
+        if (cols() != other.cols() || rows() != other.rows()) {
+            throw new IllegalArgumentException(
+                    "Boyutlar uyuşmuyor: " + rows() + "x" + cols() + " ve " + other.rows() + "x" + other.cols());
+        }
     }
 }
