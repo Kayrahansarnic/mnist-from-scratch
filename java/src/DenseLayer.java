@@ -22,7 +22,17 @@ public class DenseLayer extends Layer {
 
     @Override
     public Matrix backward(Matrix grad, double lr) {
-        return null;
+
+        Matrix dz = grad.hadamard(output.map(v -> activation.derivative(v)));
+
+        Matrix dW = dz.multiply(input.transpose());
+        Matrix db = dz;
+        Matrix dInput = W.transpose().multiply(dz);
+
+        W = W.subtract(dW.scale(lr));
+        b = b.subtract(db.scale(lr));
+
+        return dInput;
     }
 
 }
