@@ -1,0 +1,28 @@
+import java.util.Random;
+
+public class DenseLayer extends Layer {
+
+    private Matrix W;
+    private Matrix b;
+    private Activation activation;
+
+        public DenseLayer(int inputSize, int outputSize, Activation activation, Random rng){
+            this.W = Matrix.random(outputSize, inputSize,  1 / Math.sqrt(inputSize), rng);
+            this.b = new Matrix(outputSize, 1);
+            this.activation = activation;
+        }
+
+    @Override
+    public Matrix forward(Matrix input) {
+        this.input = input;
+        Matrix z = W.multiply(input).add(b);
+        this.output = z.map(v -> activation.apply(v));
+        return output;
+    }
+
+    @Override
+    public Matrix backward(Matrix grad, double lr) {
+        return null;
+    }
+
+}
