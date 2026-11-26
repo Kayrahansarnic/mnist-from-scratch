@@ -52,7 +52,22 @@ Test doğruluğu: 95,71%
 
 In IntelliJ IDEA, open the `java/` folder as a project and run `Main`.
 
-Other programs in `java/src/`:
+### Live demo
+
+`DigitApp` opens a window where you draw a digit with the mouse. The network
+trains for about a minute when the window opens; after that every drawing is
+scaled to 28×28 and centred like the MNIST images, and the window shows the
+predicted digit, the 28×28 image the network sees and the probability of each
+digit.
+
+| Class | Role |
+|---|---|
+| `DigitCanvas extends JPanel` | Drawing area; turns the drawing into a 784×1 input |
+| `PreviewPanel extends JPanel` | Shows the 28×28 input |
+| `ProbabilityPanel extends JPanel` | Shows the ten probabilities as bars |
+| `DigitApp` | Builds the window and trains the network in the background |
+
+### Other programs in `java/src/`
 
 | Program | What it checks |
 |---|---|
