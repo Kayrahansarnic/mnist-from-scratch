@@ -1,9 +1,5 @@
 import java.util.Random;
 
-/**
- * Bütün yapıyı XOR problemiyle test eder.
- * Gizli katmanda ReLU, çıkışta Sigmoid; ReLU'yu Sigmoid ile değiştirmek tek satırlık bir iş (polymorphism).
- */
 public class XorTest {
     public static void main(String[] args) {
         Random rng = new Random(42);

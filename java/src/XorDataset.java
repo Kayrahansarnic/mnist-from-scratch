@@ -1,7 +1,3 @@
-/**
- * XOR problemi: girdiler farklıysa 1, aynıysa 0.
- * Tek katmanlı bir ağın çözemediği, gizli katman gerektiren klasik test.
- */
 public class XorDataset implements Dataset {
     private final double[][] inputs = {{0, 0}, {0, 1}, {1, 0}, {1, 1}};
     private final double[] targets = {0, 1, 1, 0};

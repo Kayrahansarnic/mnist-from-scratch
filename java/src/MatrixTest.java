@@ -1,9 +1,5 @@
-/**
- * Matrix işlemlerini, elle doğrulanmış sonuçlarla karşılaştırır.
- */
 public class MatrixTest {
 
-    // Matrisi beklenen değerlerle karşılaştırıp OK ya da HATA yazdırır
     static void check(String name, Matrix actual, double[][] expected) {
         if (actual.rows() != expected.length || actual.cols() != expected[0].length) {
             System.out.println("HATA  " + name + " (boyut yanlış)");
@@ -34,7 +30,6 @@ public class MatrixTest {
         check("scale", C.scale(2), new double[][]{{2, 4}, {6, 8}});
         check("hadamard", C.hadamard(D), new double[][]{{5, 12}, {21, 32}});
 
-        // Farklı boyutlu matrisleri toplamak hata fırlatmalı
         try {
             A.add(B);
             System.out.println("HATA  add farklı boyut: hata fırlatmadı");

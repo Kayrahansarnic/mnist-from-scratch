@@ -1,7 +1,3 @@
-/**
- * Ortalama kare hata: her çıkış için ½ × (a − y)².
- * Tek çıkışlı, 0-1 arası tahminlerde kullanılır (XOR gibi).
- */
 public class MeanSquaredError implements Loss {
 
     @Override

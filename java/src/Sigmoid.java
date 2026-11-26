@@ -1,7 +1,3 @@
-/**
- * Sigmoid aktivasyonu: çıktıyı 0 ile 1 arasına sıkıştırır.
- * Çıkışında 0-1 arası bir sonuç istenen katmanlarda kullanılır (örneğin XOR).
- */
 public class Sigmoid implements Activation {
 
     @Override

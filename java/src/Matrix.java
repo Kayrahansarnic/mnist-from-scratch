@@ -1,20 +1,13 @@
 import java.util.Random;
 import java.util.function.DoubleUnaryOperator;
 
-/**
- * Ağın bütün hesaplarını yapan matris sınıfı.
- * Veri private tutulur; dışarıdan sadece get/set ve işlem metotlarıyla erişilir (encapsulation).
- */
 public class Matrix {
     private final double[][] data;
 
-    // Verilen boyutta, içi sıfırlarla dolu bir matris oluşturur
     public Matrix(int rows, int cols) {
         data = new double[rows][cols];
     }
 
-    // Verilen diziyi kopyalayarak bir matris oluşturur.
-    // Kopyalama sayesinde dışarıdaki dizi değişse bile matris etkilenmez.
     public Matrix(double[][] data) {
         this.data = new double[data.length][data[0].length];
         for (int i = 0; i < data.length; i++)
@@ -22,8 +15,6 @@ public class Matrix {
                 this.data[i][j] = data[i][j];
     }
 
-    // Ortalaması 0, standart sapması std olan rastgele sayılarla dolu bir matris oluşturur.
-    // Katmanların ağırlıklarını başlatmak için kullanılır.
     public static Matrix random(int rows, int cols, double std, Random rng) {
         Matrix m = new Matrix(rows, cols);
         for (int i = 0; i < rows; i++)
@@ -48,7 +39,6 @@ public class Matrix {
         data[i][j] = value;
     }
 
-    // Matris çarpımı: (m x n) × (n x p) = (m x p)
     public Matrix multiply(Matrix other) {
         if (cols() != other.rows())
             throw new IllegalArgumentException(
@@ -67,7 +57,6 @@ public class Matrix {
         return result;
     }
 
-    // Eleman bazlı toplama
     public Matrix add(Matrix other) {
         checkSameSize(other);
         Matrix result = new Matrix(rows(), cols());
@@ -77,7 +66,6 @@ public class Matrix {
         return result;
     }
 
-    // Eleman bazlı çıkarma
     public Matrix subtract(Matrix other) {
         checkSameSize(other);
         Matrix result = new Matrix(rows(), cols());
@@ -87,7 +75,6 @@ public class Matrix {
         return result;
     }
 
-    // Eleman bazlı çarpma (Hadamard çarpımı)
     public Matrix hadamard(Matrix other) {
         checkSameSize(other);
         Matrix result = new Matrix(rows(), cols());
@@ -97,7 +84,6 @@ public class Matrix {
         return result;
     }
 
-    // Her elemanı bir sayıyla çarpar
     public Matrix scale(double k) {
         Matrix result = new Matrix(rows(), cols());
         for (int i = 0; i < rows(); i++)
@@ -106,7 +92,6 @@ public class Matrix {
         return result;
     }
 
-    // Satırları sütun, sütunları satır yapar
     public Matrix transpose() {
         Matrix result = new Matrix(cols(), rows());
         for (int i = 0; i < rows(); i++)
@@ -115,7 +100,6 @@ public class Matrix {
         return result;
     }
 
-    // Her elemana verilen fonksiyonu uygular (örneğin bir aktivasyon fonksiyonu)
     public Matrix map(DoubleUnaryOperator f) {
         Matrix result = new Matrix(rows(), cols());
         for (int i = 0; i < rows(); i++)
@@ -140,8 +124,6 @@ public class Matrix {
         System.out.println(this);
     }
 
-    // Eleman bazlı işlemler için iki matrisin aynı boyutta olduğunu kontrol eder.
-    // Sadece sınıfın kendi içinden kullanıldığı için private.
     private void checkSameSize(Matrix other) {
         if (cols() != other.cols() || rows() != other.rows()) {
             throw new IllegalArgumentException(

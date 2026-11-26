@@ -1,7 +1,3 @@
-/**
- * ReLU aktivasyonu: negatif değerleri 0 yapar, pozitifleri olduğu gibi bırakır.
- * Türevi pozitif bölgede hep 1 olduğu için gizli katmanlarda Sigmoid'den daha hızlı öğrenir.
- */
 public class ReLU implements Activation {
 
     @Override
