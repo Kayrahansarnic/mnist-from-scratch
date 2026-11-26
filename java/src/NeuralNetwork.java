@@ -9,12 +9,17 @@ public class NeuralNetwork {
         return this;
     }
 
-    // forward'u buraya sen yaz
     public Matrix forward(Matrix x){
-        Matrix current = x;                  // sopa başlangıçta girdide
+        Matrix current = x;
         for (Layer layer : layers) {
-            current = layer.forward(current);  // sopayı al, işle, geri koy
+            current = layer.forward(current);
         }
-        return current;                      // sopa en sonda: son katmanın çıktısı
+        return current;
+    }
+
+    public void backward(Matrix grad, double lr) {
+        for (int i = layers.size() - 1; i >= 0; i--) {
+            grad = layers.get(i).backward(grad, lr);
+        }
     }
 }
