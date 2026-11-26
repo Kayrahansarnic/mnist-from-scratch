@@ -1,5 +1,8 @@
 import java.io.IOException;
 
+/**
+ * MNIST dosyalarının doğru okunduğunu kontrol eder.
+ */
 public class MnistDatasetTest {
     public static void main(String[] args) throws IOException {
         String dir = "../data/";

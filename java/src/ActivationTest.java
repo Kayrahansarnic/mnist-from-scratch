@@ -1,3 +1,7 @@
+/**
+ * Sigmoid ve ReLU'yu aynı test koduyla dener.
+ * test metodu sadece Activation tipini bilir; hangi apply'ın çalışacağına Java çalışma anında karar verir.
+ */
 public class ActivationTest {
 
     public static void test(String name, Activation act) {
