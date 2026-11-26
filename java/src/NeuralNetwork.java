@@ -41,6 +41,23 @@ public class NeuralNetwork {
         }
     }
 
+    public double evaluate(Dataset data) {
+        int correct = 0;
+        for (int i = 0; i < data.size(); i++) {
+            int tahmin = argmax(predict(data.getInput(i)));
+            int dogru = argmax(data.getTarget(i));
+            if (tahmin == dogru) correct++;
+        }
+        return (double) correct / data.size();
+    }
+
+    private static int argmax(Matrix m) {
+        int best = 0;
+        for (int i = 1; i < m.rows(); i++)
+            if (m.get(i, 0) > m.get(best, 0)) best = i;
+        return best;
+    }
+
     public Matrix predict(Matrix x) {
         return forward(x);
     }

@@ -2,6 +2,14 @@ import java.util.Random;
 
 public class DenseLayer extends Layer {
 
+    protected Matrix activate(Matrix z) {
+        return z.map(v -> activation.apply(v));
+    }
+
+    protected Matrix activationGradient(Matrix grad) {
+        return grad.hadamard(output.map(v -> activation.derivative(v)));
+    }
+
     private Matrix W;
     private Matrix b;
     private Activation activation;
@@ -16,14 +24,14 @@ public class DenseLayer extends Layer {
     public Matrix forward(Matrix input) {
         this.input = input;
         Matrix z = W.multiply(input).add(b);
-        this.output = z.map(v -> activation.apply(v));
+        this.output = activate(z);
         return output;
     }
 
     @Override
     public Matrix backward(Matrix grad, double lr) {
 
-        Matrix dz = grad.hadamard(output.map(v -> activation.derivative(v)));
+        Matrix dz = activationGradient(grad);
 
         Matrix dW = dz.multiply(input.transpose());
         Matrix db = dz;
