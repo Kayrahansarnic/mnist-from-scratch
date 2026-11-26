@@ -22,4 +22,26 @@ public class NeuralNetwork {
             grad = layers.get(i).backward(grad, lr);
         }
     }
+
+    public void train(Dataset data, Loss loss, double lr, int epochs) {
+        int printEvery = Math.max(1, epochs / 10);
+
+        for (int epoch = 1; epoch <= epochs; epoch++) {
+            double total = 0;
+            for (int i = 0; i < data.size(); i++) {
+                Matrix x = data.getInput(i);
+                Matrix y = data.getTarget(i);
+
+                Matrix a = forward(x);
+                total += loss.compute(a, y);
+                backward(loss.gradient(a, y), lr);
+            }
+            if (epoch % printEvery == 0)
+                System.out.println("Epoch " + epoch + "  ortalama loss = " + total / data.size());
+        }
+    }
+
+    public Matrix predict(Matrix x) {
+        return forward(x);
+    }
 }
