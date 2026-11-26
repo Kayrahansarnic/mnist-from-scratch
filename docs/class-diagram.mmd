@@ -1,0 +1,80 @@
+classDiagram
+    direction TB
+    class Layer {
+        <<abstract>>
+        #Matrix input
+        #Matrix output
+        +forward(Matrix input) Matrix*
+        +backward(Matrix grad, double lr) Matrix*
+    }
+    class DenseLayer {
+        -Matrix W
+        -Matrix b
+        -Activation activation
+        +forward(Matrix input) Matrix
+        +backward(Matrix grad, double lr) Matrix
+        #activate(Matrix z) Matrix
+        #activationGradient(Matrix grad) Matrix
+    }
+    class SoftmaxLayer {
+        #activate(Matrix z) Matrix
+        #activationGradient(Matrix grad) Matrix
+    }
+    class Activation {
+        <<interface>>
+        +apply(double x) double
+        +derivative(double a) double
+    }
+    class Sigmoid
+    class ReLU
+    class Loss {
+        <<interface>>
+        +compute(Matrix a, Matrix y) double
+        +gradient(Matrix a, Matrix y) Matrix
+    }
+    class MeanSquaredError
+    class CrossEntropy
+    class Dataset {
+        <<interface>>
+        +size() int
+        +getInput(int i) Matrix
+        +getTarget(int i) Matrix
+    }
+    class XorDataset
+    class MnistDataset {
+        -byte[][] images
+        -int[] labels
+        +getLabel(int i) int
+    }
+    class NeuralNetwork {
+        -List~Layer~ layers
+        +add(Layer layer) NeuralNetwork
+        +forward(Matrix x) Matrix
+        +backward(Matrix grad, double lr) void
+        +train(Dataset data, Loss loss, double lr, int epochs) void
+        +predict(Matrix x) Matrix
+        +evaluate(Dataset data) double
+    }
+    class Matrix {
+        -double[][] data
+        +multiply(Matrix other) Matrix
+        +add(Matrix other) Matrix
+        +subtract(Matrix other) Matrix
+        +hadamard(Matrix other) Matrix
+        +scale(double k) Matrix
+        +transpose() Matrix
+        +map(DoubleUnaryOperator f) Matrix
+        +random(int rows, int cols, double std, Random rng) Matrix$
+    }
+    Layer <|-- DenseLayer
+    DenseLayer <|-- SoftmaxLayer
+    Activation <|.. Sigmoid
+    Activation <|.. ReLU
+    Loss <|.. MeanSquaredError
+    Loss <|.. CrossEntropy
+    Dataset <|.. XorDataset
+    Dataset <|.. MnistDataset
+    NeuralNetwork o-- "1..*" Layer : layers
+    DenseLayer --> Activation : uses
+    NeuralNetwork ..> Dataset : trains on
+    NeuralNetwork ..> Loss : minimises
